@@ -1,0 +1,34 @@
+diff --git a/src/network/SyncManager.js b/src/network/SyncManager.js
+index 1234567..89abcde 100644
+--- a/src/network/SyncManager.js
++++ b/src/network/SyncManager.js
+@@ -4,1 +4,1 @@
+-        this.latency = 0;
++        this._latency = 0;
+@@ -16,3 +16,3 @@
+-        if (cond && cond.latency !== undefined && this.latency !== cond.latency) {
+-            this.latency = cond.latency;
+-        }
++        if (cond && cond.latency !== undefined && this._latency !== cond.latency) {
++            this._latency = cond.latency;
++        }
+@@ -54,2 +54,2 @@
+-        if (this.latency > 0) {
+-            const deliveryTime = performance.now() + this.latency;
++        if (this._latency > 0) {
++            const deliveryTime = performance.now() + this._latency;
+
+diff --git a/src/game/Engine.js b/src/game/Engine.js
+index abcdef0..1234567 100644
+--- a/src/game/Engine.js
++++ b/src/game/Engine.js
+@@ -553,1 +553,1 @@
+-                    return self.syncManager ? self.syncManager.latency : 0;
++                    return self.syncManager ? self.syncManager._latency : 0;
+@@ -556,3 +556,3 @@
+-                    if (self.syncManager && self.syncManager.latency !== val) {
+-                        self.syncManager.latency = val;
+-                    }
++                    if (self.syncManager && self.syncManager._latency !== val) {
++                        self.syncManager.setNetworkCondition({ latency: val });
++                    }

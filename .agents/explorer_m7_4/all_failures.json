@@ -1,0 +1,164 @@
+[
+  {
+    "file": "0cb69f6662ec937ff529326e0dde898dd4d371ca.md",
+    "name": "ui_audio.test.js >> Intro UI, Audio & High Scores Tests >> Feature tests (Requires window.__GAME__) >> T2_UI_04: Rapid Mute Toggling",
+    "location": "tests/e2e/ui_audio.test.js:141:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "file": "0d069cc34df3e8afd19d5382cf3b568000227cb5.md",
+    "name": "scenarios.test.js >> Tier 4: Real-World Scenarios >> Feature tests (Requires window.__GAME__) >> T4_SCEN_01: Single Player Full Campaign Run",
+    "location": "tests/e2e/scenarios.test.js:25:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "file": "12abb5f6a20b33892a8973488c85824f316b4680.md",
+    "name": "movement.test.js >> Player Movement Tests >> Feature tests (Requires window.__GAME__) >> T1_MOVE_05: Vertical Wrap-Around",
+    "location": "tests/e2e/movement.test.js:88:5",
+    "errorMsg": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 13\nReceived:   0.5"
+  },
+  {
+    "file": "1eb90290c53d91003baa988e1bf1b176d3cec3f1.md",
+    "name": "enemies.test.js >> Enemy AI Tests >> Feature tests (Requires window.__GAME__) >> T1_ENE_02: Enemy Wall Bounce",
+    "location": "tests/e2e/enemies.test.js:38:5",
+    "errorMsg": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   -2"
+  },
+  {
+    "file": "214f4493d9eea3aa9afb2eff9e07382fd4589e75.md",
+    "name": "combinations.test.js >> Tier 3: Combinations Tests >> Feature tests (Requires window.__GAME__) >> T3_COMB_08: Enraged Enemy Player Collision & Death SFX",
+    "location": "tests/e2e/combinations.test.js:220:5",
+    "errorMsg": "Error: expect(received).toContain(expected) // indexOf\n\nExpected value: \"death\"\nReceived array: []"
+  },
+  {
+    "file": "319f1361b4ba0684ab482ed53ba373e0ee874345.md",
+    "name": "combinations.test.js >> Tier 3: Combinations Tests >> Feature tests (Requires window.__GAME__) >> T3_COMB_10: WebRTC Connection Failure & Single-Player Fallback",
+    "location": "tests/e2e/combinations.test.js:267:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "file": "3f982c4a5c73cc403d443242d9cbf88fdf90c43b.md",
+    "name": "scenarios.test.js >> Tier 4: Real-World Scenarios >> Feature tests (Requires window.__GAME__) >> T4_SCEN_06: Host Disconnection Migration",
+    "location": "tests/e2e/scenarios.test.js:225:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "file": "41fe48642ecd09cfec9c4c6e453c34fa049c5d11.md",
+    "name": "scenarios.test.js >> Tier 4: Real-World Scenarios >> Feature tests (Requires window.__GAME__) >> T4_SCEN_07: Dual Player Score Race",
+    "location": "tests/e2e/scenarios.test.js:262:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "file": "68c21295c259874af998a801cd33377df57df2b7.md",
+    "name": "movement.test.js >> Player Movement Tests >> Feature tests (Requires window.__GAME__) >> T2_MOVE_04: Fall-Through Wrap-Around",
+    "location": "tests/e2e/movement.test.js:150:5",
+    "errorMsg": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 13\nReceived:   1"
+  },
+  {
+    "file": "75293f3bbd0d9e155b07a33292e65f8b353da9d3.md",
+    "name": "movement.test.js >> Player Movement Tests >> Feature tests (Requires window.__GAME__) >> T2_MOVE_01: Platform Corner Snagging",
+    "location": "tests/e2e/movement.test.js:102:5",
+    "errorMsg": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+  },
+  {
+    "file": "79e46ae209a3643f5f7dd98b3d1012db4487bbfd.md",
+    "name": "combinations.test.js >> Tier 3: Combinations Tests >> Feature tests (Requires window.__GAME__) >> T3_COMB_06: Multiplayer Stage Transition",
+    "location": "tests/e2e/combinations.test.js:171:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "file": "7df40ebae29f97c06fc7e14cdc28e56737f836bb.md",
+    "name": "combinations.test.js >> Tier 3: Combinations Tests >> Feature tests (Requires window.__GAME__) >> T3_COMB_05: Transition Audio Sync",
+    "location": "tests/e2e/combinations.test.js:149:5",
+    "errorMsg": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+  },
+  {
+    "file": "807d4e5e58ca5202477ca300776f402453060a08.md",
+    "name": "scenarios.test.js >> Tier 4: Real-World Scenarios >> Feature tests (Requires window.__GAME__) >> T4_SCEN_03: Bad Connection Sync Recovery",
+    "location": "tests/e2e/scenarios.test.js:136:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "file": "8110940d256d77697f3aa03710b048230356592a.md",
+    "name": "movement.test.js >> Player Movement Tests >> Feature tests (Requires window.__GAME__) >> T1_MOVE_01: Walk Left & Right",
+    "location": "tests/e2e/movement.test.js:25:5",
+    "errorMsg": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 16\nReceived:   16"
+  },
+  {
+    "file": "8f9a1cf943935c537d419e7e1efdb55e37ddc54f.md",
+    "name": "ui_audio.test.js >> Intro UI, Audio & High Scores Tests >> Feature tests (Requires window.__GAME__) >> T2_UI_02: LocalStorage Quota Exceeded",
+    "location": "tests/e2e/ui_audio.test.js:106:5",
+    "errorMsg": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+  },
+  {
+    "file": "9aa7a11e0f37957bca5a5bd1cdc2dcd2b2f70142.md",
+    "name": "ui_audio.test.js >> Intro UI, Audio & High Scores Tests >> Feature tests (Requires window.__GAME__) >> T1_UI_03: Mute Toggle",
+    "location": "tests/e2e/ui_audio.test.js:46:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "file": "a66670c9a29b8d79bee2fe85d6fea1ded8b3634d.md",
+    "name": "combinations.test.js >> Tier 3: Combinations Tests >> Feature tests (Requires window.__GAME__) >> T3_COMB_02: Wrap-Around Bubble Trap",
+    "location": "tests/e2e/combinations.test.js:64:5",
+    "errorMsg": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+  },
+  {
+    "file": "b854f1d96dd21095e8579877d6bd33b187799444.md",
+    "name": "bubbles.test.js >> Bubble Shooting Tests >> Feature tests (Requires window.__GAME__) >> T1_BUB_04: Bubble Lifetime Expiry",
+    "location": "tests/e2e/bubbles.test.js:62:5",
+    "errorMsg": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 1"
+  },
+  {
+    "file": "ba92f2a7e9f7b5badbe7e9a1fafcf3e6fca3b320.md",
+    "name": "scenarios.test.js >> Tier 4: Real-World Scenarios >> Feature tests (Requires window.__GAME__) >> T4_SCEN_02: Host-Client Cooperative Campaign",
+    "location": "tests/e2e/scenarios.test.js:68:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "file": "c3ac5e7ab8e42dd5dd160044cbdb4ba4eee9829d.md",
+    "name": "movement.test.js >> Player Movement Tests >> Feature tests (Requires window.__GAME__) >> T1_MOVE_04: Horizontal Wrap-Around",
+    "location": "tests/e2e/movement.test.js:75:5",
+    "errorMsg": "Error: expect(received).toBeLessThan(expected)\n\nExpected: < 5\nReceived:   31.047000000476842"
+  },
+  {
+    "file": "c6df92306e128b246ed5293da695ebada50729c9.md",
+    "name": "combinations.test.js >> Tier 3: Combinations Tests >> Feature tests (Requires window.__GAME__) >> T3_COMB_01: Multiplayer Wrap-Around Sync",
+    "location": "tests/e2e/combinations.test.js:25:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "file": "db15b6c555c02391ff5f66e77ee2c218856d3d90.md",
+    "name": "combinations.test.js >> Tier 3: Combinations Tests >> Feature tests (Requires window.__GAME__) >> T3_COMB_07: Jump-Shoot Wrap-Around Physics",
+    "location": "tests/e2e/combinations.test.js:206:5",
+    "errorMsg": "ReferenceError: window is not defined"
+  },
+  {
+    "file": "dc106f97dc314370dcc7ab1556c64ab7b3050b30.md",
+    "name": "ui_audio.test.js >> Intro UI, Audio & High Scores Tests >> Feature tests (Requires window.__GAME__) >> T1_UI_02: Audio Autoplay and Loop",
+    "location": "tests/e2e/ui_audio.test.js:36:5",
+    "errorMsg": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"running\"\nReceived: \"suspended\""
+  },
+  {
+    "file": "e59980852f97246b17c115683bdb4bd7dcd55ff8.md",
+    "name": "combinations.test.js >> Tier 3: Combinations Tests >> Feature tests (Requires window.__GAME__) >> T3_COMB_04: Coop Multi-Pop Fruit Sync",
+    "location": "tests/e2e/combinations.test.js:99:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "file": "f6ccbf131cc33d2f4e854653e9535643d95ae092.md",
+    "name": "movement.test.js >> Player Movement Tests >> Feature tests (Requires window.__GAME__) >> T1_MOVE_02: Jump and Land",
+    "location": "tests/e2e/movement.test.js:45:5",
+    "errorMsg": "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 0\nReceived:   -1.0176000022888183"
+  },
+  {
+    "file": "fe2663846ff743948618d525b3c3122dc53a71d1.md",
+    "name": "bubbles.test.js >> Bubble Shooting Tests >> Feature tests (Requires window.__GAME__) >> T1_BUB_02: Bubble Float Forward",
+    "location": "tests/e2e/bubbles.test.js:40:5",
+    "errorMsg": "Error: expect(received).not.toEqual(expected) // deep equality\n\nExpected: not 16.8"
+  },
+  {
+    "file": "ff7f1cd21283d3aacf44d501a65ef9b77b8dfb08.md",
+    "name": "combinations.test.js >> Tier 3: Combinations Tests >> Feature tests (Requires window.__GAME__) >> T3_COMB_09: Persistent Score HUD Mute Toggle",
+    "location": "tests/e2e/combinations.test.js:247:5",
+    "errorMsg": "Test timeout of 30000ms exceeded."
+  }
+]

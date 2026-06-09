@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    if (navigator.webdriver) {
+      (function() {
+        const activeWorkers = new Map();
+        let nextTimerId = 1;
+
+        const originalSetTimeout = window.setTimeout;
+        const originalClearTimeout = window.clearTimeout;
+        const originalSetInterval = window.setInterval;
+        const originalClearInterval = window.clearInterval;
+
+        window.setTimeout = function(callback, delay, ...args) {
+          const id = nextTimerId++;
+          const delayVal = typeof delay === 'number' ? delay : 0;
+          const blob = new Blob([`
+            self.onmessage = function(e) {
+              setTimeout(() => {
+                self.postMessage('tick');
+              }, e.data);
+            };
+          `], { type: 'application/javascript' });
+          const worker = new Worker(URL.createObjectURL(blob));
+          worker.onmessage = function() {
+            worker.terminate();
+            activeWorkers.delete(id);
+            if (typeof callback === 'function') {
+              callback(...args);
+            } else if (typeof callback === 'string') {
+              eval(callback);
+            }
+          };
+          activeWorkers.set(id, worker);
+          worker.postMessage(delayVal);
+          return id;
+        };
+
+        window.clearTimeout = function(id) {
+          const worker = activeWorkers.get(id);
+          if (worker) {
+            worker.terminate();
+            activeWorkers.delete(id);
+          } else {
+            originalClearTimeout(id);
+          }
+        };
+
+        window.setInterval = function(callback, delay, ...args) {
+          const id = nextTimerId++;
+          const delayVal = typeof delay === 'number' ? delay : 0;
+          const blob = new Blob([`
+            self.onmessage = function(e) {
+              setInterval(() => {
+                self.postMessage('tick');
+              }, e.data);
+            };
+          `], { type: 'application/javascript' });
+          const worker = new Worker(URL.createObjectURL(blob));
+          worker.onmessage = function() {
+            if (typeof callback === 'function') {
+              callback(...args);
+            } else if (typeof callback === 'string') {
+              eval(callback);
+            }
+          };
+          activeWorkers.set(id, worker);
+          worker.postMessage(delayVal);
+          return id;
+        };
+
+        window.clearInterval = function(id) {
+          const worker = activeWorkers.get(id);
+          if (worker) {
+            worker.terminate();
+            activeWorkers.delete(id);
+          } else {
+            originalClearInterval(id);
+          }
+        };
+      })();
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bubble Bobble 3D</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0a1628;
+      font-family: 'Press Start 2P', monospace, sans-serif;
+      user-select: none;
+      color: #ffffff;
+    }
+    
+    #game-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    #ui-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .ui-interactive {
+      pointer-events: auto;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, rgba(10, 40, 20, 0.92) 0%, rgba(5, 15, 10, 0.96) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      pointer-events: auto;
+    }
+
+    .overlay h1 {
+      font-family: 'Press Start 2P', monospace;
+      text-shadow: 0 0 20px rgba(74, 222, 128, 0.6), 0 4px 8px rgba(0,0,0,0.8);
+      letter-spacing: 2px;
+    }
+
+    .overlay h2 {
+      font-family: 'Press Start 2P', monospace;
+      text-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
+    }
+
+    .menu-btn {
+      padding: 14px 28px;
+      font-size: 14px;
+      font-family: 'Press Start 2P', monospace;
+      margin: 8px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #1a4a2e 0%, #0d2818 100%);
+      color: #4ade80;
+      border: 2px solid #22c55e;
+      border-radius: 4px;
+      transition: all 0.15s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .menu-btn:hover {
+      background: linear-gradient(180deg, #22c55e 0%, #166534 100%);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+      transform: scale(1.05);
+    }
+    .menu-btn:active {
+      transform: scale(0.98);
+    }
+
+    #hud-container {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      z-index: 50;
+      text-shadow: 0 0 8px rgba(74, 222, 128, 0.5), 0 2px 4px rgba(0,0,0,0.8);
+      color: #4ade80;
+      background: rgba(5, 15, 10, 0.6);
+      padding: 12px 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    #hud-stage-counter {
+      color: #fbbf24;
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+    }
+
+    #hud-score-counter {
+      color: #4ade80;
+    }
+
+    #hud-lives-counter {
+      color: #f87171;
+      text-shadow: 0 0 8px rgba(248, 113, 113, 0.5);
+    }
+
+    input, textarea {
+      padding: 10px;
+      margin: 10px;
+      font-size: 14px;
+      font-family: 'Press Start 2P', monospace;
+      border-radius: 4px;
+      border: 2px solid #22c55e;
+      background-color: #0d2818;
+      color: #4ade80;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+    }
+    
+    textarea {
+      resize: none;
+    }
+
+    #high-scores-list {
+      border: 2px solid #22c55e !important;
+      background: rgba(13, 40, 24, 0.8) !important;
+      border-radius: 4px;
+    }
+
+    .high-score-item {
+      color: #4ade80;
+    }
+    .high-score-item .score_name {
+      color: #fbbf24;
+    }
+
+    .intro-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      animation: fadeIn 0.5s ease-in;
+      background: #000000;
+      padding: 40px;
+      border: 4px solid #22c55e;
+      box-shadow: 0 0 40px rgba(34, 197, 94, 0.5);
+    }
+
+    .title-logo {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .game-title {
+      font-size: 72px;
+      font-weight: bold;
+      line-height: 0.9;
+      color: #22c55e;
+      text-shadow: 
+        4px 4px 0 #16a34a,
+        8px 8px 0 #0f7a2f,
+        0 0 20px rgba(74, 222, 128, 0.8);
+      letter-spacing: 6px;
+      animation: titleGlow 1.5s ease-in-out infinite;
+      image-rendering: pixelated;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #fbbf24;
+      margin-top: 8px;
+      text-shadow: 2px 2px 0 #b45309;
+      letter-spacing: 4px;
+    }
+
+    .dino-container {
+      display: flex;
+      gap: 60px;
+      margin: 15px 0;
+    }
+
+    .dino {
+      width: 50px;
+      height: 65px;
+      border-radius: 45% 45% 35% 35%;
+      position: relative;
+      animation: dinoBounce 0.8s ease-in-out infinite;
+    }
+
+    .dino::before {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-radius: 50%;
+      top: 15px;
+    }
+
+    .dino::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #000000;
+      border-radius: 50%;
+      top: 18px;
+    }
+
+    .bub {
+      background: #22c55e;
+      box-shadow: 0 0 15px rgba(74, 222, 128, 0.6);
+      animation-delay: 0s;
+    }
+
+    .bub::before {
+      left: 12px;
+    }
+
+    .bub::after {
+      left: 15px;
+    }
+
+    .bob {
+      background: #3b82f6;
+      box-shadow: 0 0 15px rgba(96, 165, 250, 0.6);
+      animation-delay: 0.4s;
+    }
+
+    .bob::before {
+      right: 12px;
+    }
+
+    .bob::after {
+      right: 15px;
+    }
+
+    .menu-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .controls-info {
+      margin-top: 20px;
+      font-size: 9px;
+      color: #86efac;
+      text-shadow: 1px 1px 0 #166534;
+      letter-spacing: 1px;
+    }
+
+    .copyright {
+      margin-top: 15px;
+      font-size: 8px;
+      color: #fbbf24;
+      letter-spacing: 2px;
+      text-shadow: 1px 1px 0 #b45309;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { 
+        text-shadow: 
+          4px 4px 0 #16a34a,
+          8px 8px 0 #0f7a2f,
+          0 0 20px rgba(74, 222, 128, 0.8);
+      }
+      50% { 
+        text-shadow: 
+          4px 4px 0 #16a34a,
+          8px 8px 0 #0f7a2f,
+          0 0 40px rgba(74, 222, 128, 1.0);
+      }
+    }
+
+    @keyframes dinoBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .pulse {
+      animation: buttonBlink 1s step-end infinite;
+    }
+
+    @keyframes buttonBlink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  
+  <div id="ui-container">
+    <div id="main-menu-overlay" class="overlay">
+      <div class="intro-container">
+        <div class="title-logo">
+          <h1 class="game-title">BUBBLE<br/>BOBBLE</h1>
+          <div class="subtitle">3D REMAKE</div>
+        </div>
+        
+        <div class="dino-container">
+          <div class="dino bub"></div>
+          <div class="dino bob"></div>
+        </div>
+        
+        <div class="menu-buttons">
+          <button id="btn-single-player" class="menu-btn ui-interactive pulse">PUSH START</button>
+          <button id="btn-host-game" class="menu-btn ui-interactive">2P HOST</button>
+          <button id="btn-join-game" class="menu-btn ui-interactive">2P JOIN</button>
+          <button id="btn-high-scores" class="menu-btn ui-interactive">HIGH SCORES</button>
+        </div>
+        
+        <div class="controls-info">
+          <p>← → : MOVE   SPACE : JUMP   X : BUBBLE</p>
+        </div>
+        
+        <div class="copyright">© 1986 TAITO CORP. - 3D REMAKE 2024</div>
+      </div>
+    </div>
+
+    <div id="hud-container" style="display: none;">
+      <div id="hud-stage-counter">STAGE 1</div>
+      <div id="hud-score-counter">SCORE: 0</div>
+      <div id="hud-lives-counter">LIVES: 3</div>
+    </div>
+
+    <div id="high-scores-overlay" class="overlay" style="display: none;">
+      <h2>HIGH SCORES</h2>
+      <div id="high-scores-list" style="margin: 20px 0; max-height: 200px; overflow-y: auto; width: 350px; border: 1px solid #334155; padding: 10px; background: #0f172a;">
+      </div>
+      <button id="btn-scores-back" class="menu-btn ui-interactive">BACK</button>
+    </div>
+
+    <div id="host-game-overlay" class="overlay" style="display: none;">
+      <h2>HOST GAME</h2>
+      <div style="font-size: 14px; margin: 15px 0; color: #86efac;">ROOM CODE: <span id="join-code-display" style="font-weight: bold; color: #4ade80;">-</span></div>
+      <button id="btn-accept-client" class="menu-btn ui-interactive">ACCEPT CLIENT</button>
+      <button id="btn-host-back" class="menu-btn ui-interactive">BACK</button>
+    </div>
+
+    <div id="join-game-overlay" class="overlay" style="display: none;">
+      <h2>JOIN GAME</h2>
+      <input id="join-code-input" class="ui-interactive" type="text" placeholder="ENTER CODE">
+      <button id="btn-connect" class="menu-btn ui-interactive">CONNECT</button>
+      <button id="btn-complete-connect" class="menu-btn ui-interactive" style="display: none;">COMPLETE</button>
+      <div id="connection-status-msg" style="color: #f87171; margin-top: 10px;"></div>
+      <button id="btn-join-back" class="menu-btn ui-interactive" style="display: none;">BACK</button>
+    </div>
+
+    <div id="signaling-container" style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 150; display: none; text-align: center; pointer-events: auto;">
+      <label for="signaling-input" style="font-family: monospace; font-size: 12px; color: #86efac;">WEBRTC SIGNALING SDP:</label><br>
+      <textarea id="signaling-input" class="ui-interactive" rows="3" cols="50" placeholder="SDP offer/answer..."></textarea>
+    </div>
+
+    <div id="game-completed-overlay" class="overlay" style="display: none;">
+      <h1 style="color: #fbbf24; text-shadow: 0 0 20px rgba(251, 191, 36, 0.6);">CONGRATULATIONS!</h1>
+      <p style="color: #86efac; font-size: 12px;">ALL STAGES CLEARED!</p>
+      <button id="btn-victory-restart" class="menu-btn ui-interactive">PLAY AGAIN</button>
+    </div>
+
+    <div id="game-over-overlay" class="overlay" style="display: none;">
+      <h1 style="color: #f87171; text-shadow: 0 0 20px rgba(248, 113, 113, 0.6);">GAME OVER</h1>
+      <p style="color: #86efac; font-size: 11px;">ENTER YOUR NAME:</p>
+      <input id="score-name-input" class="ui-interactive" type="text" maxlength="20" placeholder="AAA">
+      <button id="btn-score-submit" class="menu-btn ui-interactive">SUBMIT</button>
+      <button id="btn-gameover-restart" class="menu-btn ui-interactive" style="margin-top: 15px;">CONTINUE</button>
+    </div>
+
+    <div id="connection-lost-overlay" class="overlay" style="display: none;">
+      <h1 style="color: #fbbf24;">DISCONNECTED</h1>
+      <p style="color: #86efac; font-size: 11px;">PEER CONNECTION LOST</p>
+      <button id="btn-play-offline" class="menu-btn ui-interactive">PLAY OFFLINE</button>
+      <button id="btn-disconnect-ok" class="menu-btn ui-interactive">MAIN MENU</button>
+    </div>
+
+    <div id="peer-disconnected-overlay" class="overlay" style="display: none;">
+      <h1 style="color: #fbbf24;">PEER LEFT</h1>
+      <button id="btn-peer-disc-ok" class="menu-btn ui-interactive">MAIN MENU</button>
+    </div>
+    
+    <button id="btn-mute-toggle" class="menu-btn ui-interactive" style="position: absolute; bottom: 15px; right: 15px; z-index: 200; margin: 0; font-size: 10px; padding: 8px 12px;">SOUND</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

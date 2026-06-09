@@ -1,0 +1,22 @@
+{
+  "name": "bubble-bobble-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:verify": "node tests/run-tests.js",
+    "test:verify:dev": "node tests/run-tests.js --dev",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.60.0",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.40.0",
+    "vite": "^5.0.0"
+  }
+}

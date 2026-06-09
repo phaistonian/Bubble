@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bubble Bobble 3D</title>
+  <style>
+    /* Reset margins and overflow to ensure a clean fullscreen canvas experience */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+      font-family: sans-serif;
+      user-select: none;
+    }
+    
+    #game-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Primary container for overlays (Start screen, HUD, controls) */
+    #ui-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* Let pointer events pass through to canvas by default */
+    }
+
+    .ui-interactive {
+      pointer-events: auto; /* Re-enable pointer events for buttons/forms */
+    }
+  </style>
+</head>
+<body>
+  <!-- The 3D rendering canvas for WebGL / Three.js -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Overlay UI elements (e.g. Intro Screen, HUD, Peer Connection status) -->
+  <div id="ui-container"></div>
+
+  <!-- Entry point JavaScript file -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
